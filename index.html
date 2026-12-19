@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Railstar Simulator</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#91b6d1;font-family:system-ui,Arial;color:#fff}#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}.hud{position:fixed;z-index:2;top:12px;left:12px;padding:12px 15px;border-radius:14px;background:#071526c9;backdrop-filter:blur(8px);min-width:205px}.brand{font-weight:800;letter-spacing:1.5px;color:#ffd84d}.speed{font-size:30px;font-weight:800}.small{font-size:11px;opacity:.8}.controls{position:fixed;z-index:3;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:12px;padding:0 12px}.controls button,.camera{border:1px solid #ffffff55;border-radius:14px;padding:15px 20px;color:white;font-weight:800;background:#09243ddd;box-shadow:0 5px 18px #0005;touch-action:none}.controls button:active,.camera:active{background:#1768a8}.camera{position:fixed;z-index:3;right:12px;top:12px;padding:12px}.throttle{background:#176b39dd!important}.brake{background:#a22b25dd!important}@media(min-width:700px){.controls{justify-content:flex-end;padding-right:24px}.controls button{min-width:140px}}
+</style>
+</head>
+<body><div id="game"></div>
+<div class="hud"><div class="brand">RAILSTAR SIMULATOR</div><div class="speed"><span id="speed">0</span> <small>km/h</small></div><div class="small">MUMBAI — NEW DELHI · PROTOTYPE</div><div class="small" id="state">READY · APPLY THROTTLE</div></div>
+<button class="camera" id="camera">CAMERA: OUTSIDE</button>
+<div class="controls"><button class="throttle" id="throttle">THROTTLE ▲</button><button class="brake" id="brake">BRAKE ▼</button><button id="reset">RESET</button></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const root=document.querySelector('#game');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b6d1);scene.fog=new THREE.Fog(0x91b6d1,55,230);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,500);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;root.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xddeeff,0x52613b,2));const sun=new THREE.DirectionalLight(0xfff1d4,2.2);sun.position.set(-25,45,20);sun.castShadow=true;scene.add(sun);
+const mat=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(500,500),mat(0x477a43));ground.rotation.x=-Math.PI/2;ground.position.y=-.42;scene.add(ground);
+const ballast=new THREE.Mesh(new THREE.BoxGeometry(5,.28,500),mat(0x62605b));ballast.position.set(0,-.23,-180);scene.add(ballast);
+for(const x of [-1,1]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.15,.16,500),mat(0x9ba6ae,.35));rail.position.set(x,-.03,-180);scene.add(rail)}
+for(let i=0;i<170;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(3.1,.16,.42),mat(0x493426));s.position.set(0,-.16,8-i*3);scene.add(s)}
+// Locomotive and coaches
+const train=new THREE.Group();scene.add(train);
+function box(parent,w,h,d,color,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+box(train,2.65,1.05,7.4,0xb51f24,0,1.0,0);box(train,2.5,1.0,3.6,0xf0c928,0,1.95,.9);box(train,2.32,.72,.18,0x152c42,0,2.12,2.76);box(train,1.6,.38,.06,0x63a9c4,0,2.28,2.87);box(train,.48,.25,.08,0xffed9a,0,1.25,3.77);
+for(const x of [-1.2,1.2])for(const z of [-2.7,-.9,.9,2.7]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.18,20),mat(0x202329));w.rotation.z=Math.PI/2;w.position.set(x,.48,z);train.add(w)}
+for(let c=0;c<3;c++){let z=-7-c*9;box(train,2.55,2.45,8.2,0x164b9a,0,1.5,z);box(train,2.57,.2,8.22,0xf0d52b,0,1.25,z);for(const x of [-1.29,1.29])for(let j=0;j<4;j++)box(train,.045,.55,.95,0x75b7d1,x,2,z-2.65+j*1.75);for(const x of [-1.1,1.1])for(const zz of [z-2.6,z+2.6]){let w=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.14,18),mat(0x202329));w.rotation.z=Math.PI/2;w.position.set(x,.4,zz);train.add(w)}}
+for(let i=0;i<45;i++){let z=8-i*9;for(const x of [-8,8]){let trunk=new THREE.Mesh(new THREE.CylinderGeometry(.15,.22,1.8,7),mat(0x624329));trunk.position.set(x,.45,z+(x>0?3:0));scene.add(trunk);let crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.35,1),mat(i%2?0x2e7136:0x3b8239));crown.position.set(x,1.9,z+(x>0?3:0));scene.add(crown)}}
+let speed=0,th=0,br=0,mode=0,last=performance.now();
+const outside=new THREE.Vector3(8,6,12),cab=new THREE.Vector3(0,2.7,2.25);
+function setHold(id,fn){let el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();fn(true)});['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,()=>fn(false)))}
+setHold('throttle',v=>th=v?1:0);setHold('brake',v=>br=v?1:0);
+document.getElementById('reset').onclick=()=>{speed=0;th=br=0;train.position.z=0};
+document.getElementById('camera').onclick=()=>{mode=1-mode;document.getElementById('camera').textContent='CAMERA: '+(mode?'CABIN':'OUTSIDE')};
+function animate(now){requestAnimationFrame(animate);let dt=Math.min((now-last)/1000,.05);last=now;speed=Math.max(0,Math.min(120,speed+(th*2.2-br*5.5-(th||br?0:.16))*dt));train.position.z-=speed/3.6*dt;if(train.position.z < -60)train.position.z=0;
+let target=mode?new THREE.Vector3(0,1.7, -12):new THREE.Vector3(0,1,-5);if(mode){camera.position.copy(train.position).add(cab);camera.rotation.set(0,Math.PI,0)}else{camera.position.copy(train.position).add(outside);camera.lookAt(train.position.clone().add(target))}
+document.getElementById('speed').textContent=Math.round(speed);document.getElementById('state').textContent=br?'BRAKING':th?'POWER ON':speed>1?'COASTING':'READY · APPLY THROTTLE';renderer.render(scene,camera)}
+requestAnimationFrame(animate);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script></body></html>
