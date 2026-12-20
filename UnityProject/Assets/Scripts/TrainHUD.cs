@@ -26,12 +26,12 @@ public class TrainHUD : MonoBehaviour
         activeButton.normal.textColor = new Color(.3f,1f,.65f);
 
         // Top-left: compact train identity and route telemetry.
-        Rect info = new Rect(margin, margin, 245*s, 116*s);
+        Rect info = new Rect(margin, margin, 270*s, 140*s);
         DrawPanel(info);
         GUI.Label(new Rect(info.x+14*s,info.y+8*s,210*s,22*s),"RAILSTAR  /  DRIVER DESK",title);
         GUI.Label(new Rect(info.x+14*s,info.y+34*s,210*s,42*s),train.speedKmh.ToString("000"),metric);
         GUI.Label(new Rect(info.x+118*s,info.y+49*s,100*s,22*s),"KM/H",title);
-        GUI.Label(new Rect(info.x+14*s,info.y+83*s,215*s,22*s),"WAP-7  •  MAIN LINE SERVICE",small);
+        GUI.Label(new Rect(info.x+14*s,info.y+83*s,240*s,22*s),"WAP-7  •  MAIN LINE SERVICE",small);\n        var route=FindFirstObjectByType<RealRouteBuilder>();\n        if(route!=null) { var next=route.GetNextStation(train.transform.position.z); GUI.Label(new Rect(info.x+14*s,info.y+108*s,245*s,22*s),"NEXT  "+next.code+"  /  "+route.GetDistanceToNext(train.transform.position.z).ToString("0")+" KM",small); }
 
         // Top-right: independent system status.
         Rect sys = new Rect(Screen.width-220*s-margin,margin,220*s,116*s);
