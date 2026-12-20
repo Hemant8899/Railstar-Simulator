@@ -38,6 +38,11 @@ public static class RailstarSceneBuilder
         var white = Mat("Number Plate", new Color(.88f,.86f,.78f));
         var coachCream = Mat("Passenger Coach Cream", new Color(.91f,.83f,.63f));
         var coachBlue = Mat("Passenger Coach Blue Roof", new Color(.035f,.16f,.42f));
+        var platformMat = Mat("Platform Concrete", new Color(.48f,.47f,.43f));
+        var platformEdge = Mat("Platform Safety Yellow", new Color(.95f,.68f,.08f));
+        var signalRed = Mat("Signal Red", new Color(.8f,.015f,.01f)); signalRed.EnableKeyword("_EMISSION"); signalRed.SetColor("_EmissionColor", new Color(1f,.01f,.005f)*2f);
+        var signalGreen = Mat("Signal Green", new Color(.01f,.7f,.08f)); signalGreen.EnableKeyword("_EMISSION"); signalGreen.SetColor("_EmissionColor", new Color(.01f,1f,.03f)*2f);
+        var stationPaint = Mat("Station Warm White", new Color(.88f,.84f,.72f));
 
         var ground = Cube(null,"Ground",new Vector3(0,-.55f,45),new Vector3(90,.5f,180),green);
         var track = new GameObject("Railway Track");
@@ -197,6 +202,46 @@ public static class RailstarSceneBuilder
                 Cube(trainRoot.transform,"Coach Window",new Vector3(-1.47f,2.05f,z-5.1f+w*2.0f),new Vector3(.05f,.75f,1.05f),glass);
             for(int w=0;w<6;w++)
                 Cube(trainRoot.transform,"Coach Window",new Vector3(1.47f,2.05f,z-5.1f+w*2.0f),new Vector3(.05f,.75f,1.05f),glass);
+        }
+
+        // Small Indian Railways-style station environment beside the demo line.
+        Cube(null,"Station Platform",new Vector3(4.25f,.05f,55f),new Vector3(3.8f,.38f,48f),platformMat);
+        Cube(null,"Platform Yellow Safety Line",new Vector3(2.55f,.26f,55f),new Vector3(.12f,.035f,47f),platformEdge);
+        Cube(null,"Platform Edge Face",new Vector3(2.35f,-.12f,55f),new Vector3(.16f,.42f,48f),dark);
+        Cube(null,"Station Building",new Vector3(8.0f,1.65f,58f),new Vector3(5.2f,3.3f,17f),stationPaint);
+        Cube(null,"Station Roof",new Vector3(8.0f,3.38f,58f),new Vector3(5.8f,.28f,18f),coachBlue);
+        for(int door=0;door<3;door++)
+        {
+            float z=52f+door*5.5f;
+            Cube(null,"Station Door",new Vector3(5.35f,1.1f,z),new Vector3(.08f,2.0f,1.25f),dark);
+            Cube(null,"Station Window",new Vector3(5.34f,2.0f,z+1.6f),new Vector3(.08f,.8f,1.2f),glass);
+        }
+        Cube(null,"Station Name Board",new Vector3(5.22f,3.0f,58f),new Vector3(.12f,.62f,7.5f),coachBlue);
+        Cube(null,"Station Sign Panel",new Vector3(5.12f,3.0f,58f),new Vector3(.08f,.42f,6.8f),white);
+        for(int bench=0;bench<3;bench++)
+        {
+            float z=43f+bench*12f;
+            Cube(null,"Platform Bench Seat",new Vector3(4.2f,.72f,z),new Vector3(1.15f,.12f,.38f),dark);
+            Cube(null,"Platform Bench Back",new Vector3(4.2f,1.05f,z-.16f),new Vector3(1.15f,.55f,.1f),steel);
+        }
+        // Two-aspect fixed signal model beside the approach.
+        Cube(null,"Signal Mast",new Vector3(-3.0f,2.1f,24f),new Vector3(.12f,4.2f,.12f),dark);
+        Cube(null,"Signal Head",new Vector3(-3.0f,4.0f,24f),new Vector3(.62f,1.25f,.42f),dark);
+        var redLamp=GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        redLamp.name="Signal Red Aspect"; redLamp.transform.position=new Vector3(-3.0f,4.32f,24.24f);
+        redLamp.transform.localScale=Vector3.one*.28f; redLamp.GetComponent<Renderer>().sharedMaterial=signalRed;
+        var greenLamp=GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        greenLamp.name="Signal Green Aspect"; greenLamp.transform.position=new Vector3(-3.0f,3.72f,24.24f);
+        greenLamp.transform.localScale=Vector3.one*.28f; greenLamp.GetComponent<Renderer>().sharedMaterial=signalGreen;
+        Cube(null,"Signal Base",new Vector3(-3.0f,.12f,24f),new Vector3(.65f,.24f,.65f),steel);
+        for(int lamp=0;lamp<5;lamp++)
+        {
+            float z=34f+lamp*9f;
+            Cube(null,"Platform Lamp Post",new Vector3(5.7f,2.2f,z),new Vector3(.12f,4.4f,.12f),steel);
+            Cube(null,"Platform Lamp Arm",new Vector3(5.45f,4.3f,z),new Vector3(.65f,.1f,.1f),steel);
+            var glow=GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            glow.name="Platform Lamp"; glow.transform.position=new Vector3(5.1f,4.18f,z);
+            glow.transform.localScale=Vector3.one*.22f; glow.GetComponent<Renderer>().sharedMaterial=yellow;
         }
 
         // Overhead electrification masts and contact wire
