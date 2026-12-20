@@ -32,6 +32,10 @@ public static class RailstarSceneBuilder
         var glass = Mat("Window Glass", new Color(.025f,.11f,.16f), .35f);
         var green = Mat("Rural Green", new Color(.17f,.34f,.13f));
         var yellow = Mat("Headlight", new Color(1f,.8f,.25f));
+        var red = Mat("Marker Red", new Color(.75f,.025f,.015f));
+        var rubber = Mat("Rubber", new Color(.025f,.03f,.035f));
+        var grille = Mat("Vent Grille", new Color(.12f,.14f,.16f), .45f);
+        var white = Mat("Number Plate", new Color(.88f,.86f,.78f));
 
         var ground = Cube(null,"Ground",new Vector3(0,-.55f,45),new Vector3(90,.5f,180),green);
         var track = new GameObject("Railway Track");
@@ -45,8 +49,32 @@ public static class RailstarSceneBuilder
         Cube(trainRoot.transform,"Locomotive Body",new Vector3(0,1.65f,0),new Vector3(3.05f,2.8f,15f),blue);
         Cube(trainRoot.transform,"Cream Waist Stripe",new Vector3(0,1.15f,0),new Vector3(3.08f,.32f,15.05f),cream);
         Cube(trainRoot.transform,"Front Pilot",new Vector3(0,.42f,7.45f),new Vector3(2.8f,.5f,.7f),dark);
-        Cube(trainRoot.transform,"Cab Window",new Vector3(0,2.3f,7.54f),new Vector3(1.75f,.85f,.08f),glass);
-        Cube(trainRoot.transform,"Headlight",new Vector3(0,2.65f,7.6f),new Vector3(.36f,.25f,.1f),yellow);
+        // WAP-7 front face: paired windscreens, twin headlights and marker lamps.
+        Cube(trainRoot.transform,"Left Front Windscreen",new Vector3(-.48f,2.28f,7.56f),new Vector3(.82f,.72f,.07f),glass);
+        Cube(trainRoot.transform,"Right Front Windscreen",new Vector3(.48f,2.28f,7.56f),new Vector3(.82f,.72f,.07f),glass);
+        Cube(trainRoot.transform,"Windscreen Centre Mullion",new Vector3(0,2.28f,7.61f),new Vector3(.075f,.82f,.08f),dark);
+        Cube(trainRoot.transform,"Left Wiper",new Vector3(-.48f,1.98f,7.66f),new Vector3(.58f,.035f,.035f),steel);
+        Cube(trainRoot.transform,"Right Wiper",new Vector3(.48f,1.98f,7.66f),new Vector3(.58f,.035f,.035f),steel);
+        Cube(trainRoot.transform,"Upper Twin Headlight Housing",new Vector3(0,2.91f,7.57f),new Vector3(.72f,.28f,.16f),dark);
+        Cube(trainRoot.transform,"Upper Headlight Left",new Vector3(-.19f,2.91f,7.67f),new Vector3(.19f,.17f,.05f),yellow);
+        Cube(trainRoot.transform,"Upper Headlight Right",new Vector3(.19f,2.91f,7.67f),new Vector3(.19f,.17f,.05f),yellow);
+        Cube(trainRoot.transform,"Left Marker Lamp",new Vector3(-1.12f,1.58f,7.58f),new Vector3(.2f,.2f,.12f),red);
+        Cube(trainRoot.transform,"Right Marker Lamp",new Vector3(1.12f,1.58f,7.58f),new Vector3(.2f,.2f,.12f),red);
+        Cube(trainRoot.transform,"Front Number Board",new Vector3(0,1.72f,7.59f),new Vector3(.72f,.22f,.08f),white);
+        Cube(trainRoot.transform,"Front Grille",new Vector3(0,.92f,7.59f),new Vector3(1.15f,.28f,.08f),grille);
+        Cube(trainRoot.transform,"Front Buffer Beam",new Vector3(0,.48f,7.72f),new Vector3(2.75f,.24f,.32f),dark);
+        Cube(trainRoot.transform,"Central Coupler Shank",new Vector3(0,.38f,8.02f),new Vector3(.28f,.22f,.62f),steel);
+        Cube(trainRoot.transform,"Central Coupler Head",new Vector3(0,.34f,8.34f),new Vector3(.48f,.25f,.22f),steel);
+        for(int side=-1;side<=1;side+=2)
+        {
+            var buffer=GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            buffer.name="Front Buffer"; buffer.transform.SetParent(trainRoot.transform);
+            buffer.transform.localPosition=new Vector3(side*1.05f,.52f,7.88f);
+            buffer.transform.localRotation=Quaternion.Euler(90,0,0);
+            buffer.transform.localScale=new Vector3(.28f,.16f,.28f);
+            buffer.GetComponent<Renderer>().sharedMaterial=steel;
+            Cube(trainRoot.transform,"Front Grab Handle",new Vector3(side*1.32f,1.05f,7.62f),new Vector3(.045f,.48f,.045f),steel);
+        }
 
         // Original driver-cab interior: seat, instrument desk and front window framing.
         var cabDark = Mat("Cabin Charcoal", new Color(.045f,.055f,.065f));
@@ -68,17 +96,72 @@ public static class RailstarSceneBuilder
         Cube(trainRoot.transform,"Pantograph Base",new Vector3(0,3.12f,-1f),new Vector3(1.5f,.12f,2f),dark);
         Cube(trainRoot.transform,"Pantograph Arm",new Vector3(0,3.55f,-1f),new Vector3(.12f,.8f,1.7f),steel);
 
+        // Co-Co running gear: two bogies, three axles per bogie (six wheels on each side).
+        for(int bogie=0;bogie<2;bogie++)
+        {
+            float centreZ = bogie==0 ? -3.75f : 3.75f;
+            Cube(trainRoot.transform,"Bogie Frame "+(bogie+1),new Vector3(0,.62f,centreZ),new Vector3(2.72f,.34f,5.0f),dark);
+            for(int axle=0;axle<3;axle++)
+            {
+                float z=centreZ+(axle-1)*1.72f;
+                for(int side=-1;side<=1;side+=2)
+                {
+                    var wheel=GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                    wheel.name="WAP-7 Wheelset"; wheel.transform.SetParent(trainRoot.transform);
+                    wheel.transform.localPosition=new Vector3(side*1.51f,.62f,z);
+                    wheel.transform.localRotation=Quaternion.Euler(0,0,90);
+                    wheel.transform.localScale=new Vector3(.92f,.2f,.92f);
+                    wheel.GetComponent<Renderer>().sharedMaterial=steel;
+                    var hub=GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                    hub.name="Wheel Hub"; hub.transform.SetParent(trainRoot.transform);
+                    hub.transform.localPosition=new Vector3(side*1.625f,.62f,z);
+                    hub.transform.localRotation=Quaternion.Euler(0,0,90);
+                    hub.transform.localScale=new Vector3(.28f,.045f,.28f);
+                    hub.GetComponent<Renderer>().sharedMaterial=dark;
+                    Cube(trainRoot.transform,"Axle Box",new Vector3(side*1.48f,.9f,z),new Vector3(.22f,.32f,.42f),steel);
+                }
+            }
+            for(int side=-1;side<=1;side+=2)
+            {
+                Cube(trainRoot.transform,"Bogie Side Frame",new Vector3(side*1.43f,.68f,centreZ),new Vector3(.16f,.42f,4.65f),steel);
+                for(int spring=0;spring<4;spring++)
+                    Cube(trainRoot.transform,"Suspension Detail",new Vector3(side*1.53f,1.0f,centreZ-1.65f+spring*1.1f),new Vector3(.12f,.28f,.22f),dark);
+            }
+        }
+
+        // Side ventilation banks, access panels, handrails and identification plates.
         for(int side=-1;side<=1;side+=2)
         {
-            for(int z=-5;z<=5;z+=3)
+            for(int bank=0;bank<3;bank++)
             {
-                var wheel=GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-                wheel.name="Driving Wheel"; wheel.transform.SetParent(trainRoot.transform);
-                wheel.transform.localPosition=new Vector3(side*1.48f,.62f,z);
-                wheel.transform.localRotation=Quaternion.Euler(0,0,90);
-                wheel.transform.localScale=new Vector3(.95f,.18f,.95f);
-                wheel.GetComponent<Renderer>().sharedMaterial=dark;
+                float z=-4.5f+bank*4.5f;
+                Cube(trainRoot.transform,"Side Ventilation Panel",new Vector3(side*1.535f,2.05f,z),new Vector3(.055f,.92f,2.15f),grille);
+                for(int slat=0;slat<7;slat++)
+                    Cube(trainRoot.transform,"Vent Slat",new Vector3(side*1.575f,1.68f+slat*.12f,z),new Vector3(.035f,.035f,1.9f),steel);
             }
+            Cube(trainRoot.transform,"Side Number Plate",new Vector3(side*1.55f,2.55f,5.15f),new Vector3(.05f,.32f,1.0f),white);
+            Cube(trainRoot.transform,"Side Handrail",new Vector3(side*1.57f,1.0f,6.15f),new Vector3(.04f,.8f,1.4f),yellow);
+            Cube(trainRoot.transform,"Underframe Equipment",new Vector3(side*1.28f,.92f,0),new Vector3(.28f,.5f,3.0f),dark);
+        }
+
+        // Roof equipment: insulators and a raised diamond pantograph.
+        for(int side=-1;side<=1;side+=2)
+        {
+            for(int z=-1;z<=1;z+=2)
+            {
+                var ins=GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                ins.name="Pantograph Insulator"; ins.transform.SetParent(trainRoot.transform);
+                ins.transform.localPosition=new Vector3(side*.48f,3.12f,z*.65f);
+                ins.transform.localScale=new Vector3(.16f,.42f,.16f);
+                ins.GetComponent<Renderer>().sharedMaterial=white;
+            }
+        }
+        Cube(trainRoot.transform,"Pantograph Lower Crossbar",new Vector3(0,3.42f,-1f),new Vector3(1.65f,.08f,.1f),steel);
+        Cube(trainRoot.transform,"Pantograph Upper Contact Bar",new Vector3(0,4.15f,-1f),new Vector3(1.45f,.07f,.1f),steel);
+        for(int side=-1;side<=1;side+=2)
+        {
+            Cube(trainRoot.transform,"Pantograph Diagonal Arm",new Vector3(side*.38f,3.78f,-1f),new Vector3(.07f,.9f,.07f),steel);
+            Cube(trainRoot.transform,"Pantograph Brace",new Vector3(side*.68f,3.78f,-1f),new Vector3(.07f,.9f,.07f),steel);
         }
 
         for(int c=0;c<5;c++)
