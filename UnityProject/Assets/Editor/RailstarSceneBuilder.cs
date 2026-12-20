@@ -36,6 +36,8 @@ public static class RailstarSceneBuilder
         var rubber = Mat("Rubber", new Color(.025f,.03f,.035f));
         var grille = Mat("Vent Grille", new Color(.12f,.14f,.16f), .45f);
         var white = Mat("Number Plate", new Color(.88f,.86f,.78f));
+        var coachCream = Mat("Passenger Coach Cream", new Color(.91f,.83f,.63f));
+        var coachBlue = Mat("Passenger Coach Blue Roof", new Color(.035f,.16f,.42f));
 
         var ground = Cube(null,"Ground",new Vector3(0,-.55f,45),new Vector3(90,.5f,180),green);
         var track = new GameObject("Railway Track");
@@ -49,6 +51,13 @@ public static class RailstarSceneBuilder
         Cube(trainRoot.transform,"Locomotive Body",new Vector3(0,1.65f,0),new Vector3(3.05f,2.8f,15f),blue);
         Cube(trainRoot.transform,"Cream Waist Stripe",new Vector3(0,1.15f,0),new Vector3(3.08f,.32f,15.05f),cream);
         Cube(trainRoot.transform,"Front Pilot",new Vector3(0,.42f,7.45f),new Vector3(2.8f,.5f,.7f),dark);
+        // Shaped lower nose cheeks and cab brow.
+        var noseLeft=Cube(trainRoot.transform,"Left Sloped Nose Cheek",new Vector3(-1.12f,1.42f,7.43f),new Vector3(.72f,1.35f,.24f),blue);
+        noseLeft.transform.localRotation=Quaternion.Euler(0,0,-13f);
+        var noseRight=Cube(trainRoot.transform,"Right Sloped Nose Cheek",new Vector3(1.12f,1.42f,7.43f),new Vector3(.72f,1.35f,.24f),blue);
+        noseRight.transform.localRotation=Quaternion.Euler(0,0,13f);
+        Cube(trainRoot.transform,"Lower Red Nose Band",new Vector3(0,.88f,7.58f),new Vector3(2.65f,.12f,.12f),cream);
+        Cube(trainRoot.transform,"Front Cab Brow",new Vector3(0,2.98f,7.42f),new Vector3(2.65f,.18f,.24f),blue);
         // WAP-7 front face: paired windscreens, twin headlights and marker lamps.
         Cube(trainRoot.transform,"Left Front Windscreen",new Vector3(-.48f,2.28f,7.56f),new Vector3(.82f,.72f,.07f),glass);
         Cube(trainRoot.transform,"Right Front Windscreen",new Vector3(.48f,2.28f,7.56f),new Vector3(.82f,.72f,.07f),glass);
@@ -167,8 +176,8 @@ public static class RailstarSceneBuilder
         for(int c=0;c<5;c++)
         {
             float z=-10.5f-c*13.5f;
-            Cube(trainRoot.transform,"Passenger Coach "+(c+1),new Vector3(0,1.55f,z),new Vector3(2.9f,2.7f,12.8f),cream);
-            Cube(trainRoot.transform,"Coach Roof "+(c+1),new Vector3(0,2.95f,z),new Vector3(2.75f,.18f,12.6f),blue);
+            Cube(trainRoot.transform,"Passenger Coach "+(c+1),new Vector3(0,1.55f,z),new Vector3(2.9f,2.7f,12.8f),coachCream);
+            Cube(trainRoot.transform,"Coach Roof "+(c+1),new Vector3(0,2.95f,z),new Vector3(2.75f,.18f,12.6f),coachBlue);
             for(int w=0;w<6;w++)
                 Cube(trainRoot.transform,"Coach Window",new Vector3(-1.47f,2.05f,z-5.1f+w*2.0f),new Vector3(.05f,.75f,1.05f),glass);
             for(int w=0;w<6;w++)
