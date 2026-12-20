@@ -167,7 +167,7 @@ func _build_coach_underframes() -> void:
 		for bogie_z in [cz - 3.05, cz + 3.05]:
 			_box(self, Vector3(2.35, 0.20, 1.48), Vector3(0, 0.34, bogie_z), dark_steel)
 			for side in [-1.0, 1.0]:
-				for axle_z in [bogie_z - 0.48, bogie_z + 0.48]:
+				for axle_z in [bogie_z + (0.48 if bogie_z < cz else -0.48)]:
 					_cyl(self, 0.17, 0.26, Vector3(side * 1.26, 0.57, axle_z), steel, 24)
 					_cyl(self, 0.10, 0.28, Vector3(side * 1.28, 0.57, axle_z), dark_steel, 20)
 				_box(self, Vector3(0.18, 0.38, 1.18), Vector3(side * 1.20, 0.43, bogie_z), steel)
