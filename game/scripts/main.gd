@@ -115,7 +115,7 @@ func _build_world() -> void:
 	var sleeper_mat := _material(Color(0.22, 0.20, 0.17))
 	var rail_mat := _material(Color(0.54, 0.57, 0.59), 0.82, 0.28)
 	for i in range(241):
-		var z := 590.0 - float(i) * 5.0
+		var z: float = 590.0 - float(i) * 5.0
 		_box(self, Vector3(3.2, 0.18, 0.34), Vector3(0, -0.20, z), sleeper_mat)
 	_box(self, Vector3(0.15, 0.18, 1200), Vector3(-0.72, -0.10, 0), rail_mat)
 	_box(self, Vector3(0.15, 0.18, 1200), Vector3(0.72, -0.10, 0), rail_mat)
@@ -123,7 +123,7 @@ func _build_world() -> void:
 	var mast_mat := _material(Color(0.30, 0.33, 0.35), 0.7, 0.35)
 	var wire_mat := _material(Color(0.08, 0.09, 0.10), 0.5, 0.3)
 	for i in range(43):
-		var z := 560.0 - float(i) * 27.0
+		var z: float = 560.0 - float(i) * 27.0
 		_box(self, Vector3(0.14, 8.0, 0.14), Vector3(-3.4, 3.45, z), mast_mat)
 		_box(self, Vector3(0.14, 8.0, 0.14), Vector3(3.4, 3.45, z), mast_mat)
 		_box(self, Vector3(7.0, 0.12, 0.12), Vector3(0, 7.35, z), mast_mat)
@@ -136,9 +136,9 @@ func _build_world() -> void:
 	var hut_wall := _material(Color(0.70, 0.53, 0.34))
 	var hut_roof := _material(Color(0.35, 0.19, 0.12))
 	for i in range(34):
-		var z := 520.0 - float(i) * 31.0
+		var z: float = 520.0 - float(i) * 31.0
 		for side in [-1.0, 1.0]:
-			var x := side * (10.0 + float((i * 7) % 9))
+			var x: float = side * (10.0 + float((i * 7) % 9))
 			_box(self, Vector3(0.42, 2.8, 0.42), Vector3(x, 0.65, z), trunk_mat)
 			var crown := _sphere_node(tree_green)
 			crown.position = Vector3(x, 2.45, z)
@@ -251,7 +251,7 @@ func _build_realism() -> void:
 	_box(self, Vector3(5.0, 0.45, 85.0), Vector3(7.2, -0.20, -185.0), platform_mat)
 	_box(self, Vector3(0.18, 0.10, 85.0), Vector3(4.72, 0.08, -185.0), edge_mat)
 	for i in range(5):
-		var z := -150.0 - float(i) * 16.0
+		var z: float = -150.0 - float(i) * 16.0
 		_box(self, Vector3(0.16, 3.0, 0.16), Vector3(7.5, 1.6, z), _material(Color(0.25, 0.27, 0.28)))
 		_box(self, Vector3(7.0, 0.12, 3.0), Vector3(7.5, 3.1, z), _material(Color(0.12, 0.20, 0.30)))
 		_box(self, Vector3(6.8, 0.10, 0.10), Vector3(7.5, 2.8, z), _material(Color(0.75, 0.75, 0.72)))
