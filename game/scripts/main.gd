@@ -25,6 +25,7 @@ func _ready() -> void:
 	_build_world()
 	_build_train()
 	_build_realism()
+	_build_cabin_details()
 	_build_cameras()
 	_build_hud()
 
@@ -261,6 +262,48 @@ func _build_realism() -> void:
 	for x in [-0.72, -0.35, 0.35, 0.72]:
 		_cylinder(train, 0.11, 0.10, Vector3(x, 1.74, -1.7), _material(Color(0.72, 0.72, 0.68)), 20)
 
+
+func _build_cabin_details() -> void:
+	# Driver's workspace: desk, control levers, gauges, seat and window framing.
+	var dark := _material(Color(0.055, 0.075, 0.085), 0.18, 0.48)
+	var rubber := _material(Color(0.018, 0.022, 0.025), 0.05, 0.82)
+	var instrument := _material(Color(0.72, 0.76, 0.72), 0.1, 0.35)
+	var red_lamp := _material(Color(0.72, 0.035, 0.02), 0.1, 0.2)
+	var green_lamp := _material(Color(0.04, 0.62, 0.12), 0.1, 0.2)
+	# Desk is placed behind the front windscreen, facing the driver.
+	_box(train, Vector3(2.45, 0.16, 0.72), Vector3(0, 1.52, -2.45), dark)
+	_box(train, Vector3(1.55, 0.52, 0.12), Vector3(0, 1.88, -2.72), rubber)
+	for x in [-0.55, -0.18, 0.18, 0.55]:
+		_cylinder(train, 0.13, 0.08, Vector3(x, 1.82, -2.60), instrument, 24)
+		_sphere(train, 0.035, Vector3(x, 1.88, -2.60), green_lamp if x < 0.0 else red_lamp)
+	# Power/brake handles and a driver's seat.
+	_box(train, Vector3(0.12, 0.42, 0.12), Vector3(-0.82, 1.76, -2.22), steel if false else dark)
+	_box(train, Vector3(0.42, 0.12, 0.42), Vector3(-0.82, 1.99, -2.22), rubber)
+	_box(train, Vector3(0.65, 0.14, 0.62), Vector3(0.0, 1.02, 0.25), dark)
+	_box(train, Vector3(0.65, 0.85, 0.16), Vector3(0.0, 1.45, 0.53), dark)
+	_box(train, Vector3(0.10, 0.78, 0.10), Vector3(-0.28, 1.38, 0.20), rubber)
+	_box(train, Vector3(0.10, 0.78, 0.10), Vector3(0.28, 1.38, 0.20), rubber)
+	# Front windscreen wiper arms and rear-view mirrors.
+	for x in [-0.82, 0.82]:
+		_box(train, Vector3(0.045, 0.62, 0.045), Vector3(x, 2.18, -3.49), rubber)
+		_box(train, Vector3(0.48, 0.045, 0.045), Vector3(x * 0.72, 1.92, -3.49), rubber)
+		_box(train, Vector3(0.10, 0.48, 0.10), Vector3(x * 1.55, 2.48, -2.25), dark)
+		_box(train, Vector3(0.32, 0.42, 0.08), Vector3(x * 1.62, 2.72, -2.25), instrument)
+	# Working headlight glow at the locomotive's leading end.
+	var headlight := SpotLight3D.new()
+	headlight.name = "WAP7_Headlight"
+	headlight.position = Vector3(0, 1.45, -4.12)
+	headlight.rotation.x = -0.08
+	headlight.light_color = Color(1.0, 0.91, 0.72)
+	headlight.light_energy = 2.2
+	headlight.spot_range = 48.0
+	headlight.spot_angle = 28.0
+	headlight.shadow_enabled = false
+	train.add_child(headlight)
+	# Small red tail marker on the rear end of the locomotive.
+	_sphere(train, 0.10, Vector3(-0.78, 1.1, 3.96), red_lamp)
+	_sphere(train, 0.10, Vector3(0.78, 1.1, 3.96), red_lamp)
+
 func _build_cameras() -> void:
 	outside_camera = Camera3D.new()
 	outside_camera.name = "OutsideCamera"
@@ -274,7 +317,7 @@ func _build_cameras() -> void:
 	cabin_camera.fov = 78
 	train.add_child(cabin_camera)
 	cabin_camera.position = Vector3(0, 2.48, -1.35)
-	cabin_camera.rotation.y = PI
+	cabin_camera.rotation.y = 0.0
 
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
