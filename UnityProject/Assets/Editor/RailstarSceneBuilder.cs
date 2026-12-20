@@ -44,12 +44,12 @@ public static class RailstarSceneBuilder
         var signalGreen = Mat("Signal Green", new Color(.01f,.7f,.08f)); signalGreen.EnableKeyword("_EMISSION"); signalGreen.SetColor("_EmissionColor", new Color(.01f,1f,.03f)*2f);
         var stationPaint = Mat("Station Warm White", new Color(.88f,.84f,.72f));
 
-        var ground = Cube(null,"Ground",new Vector3(0,-.55f,45),new Vector3(90,.5f,180),green);
+        var ground = Cube(null,"Ground",new Vector3(0,-.55f,92),new Vector3(90,.5f,210),green);
         var track = new GameObject("Railway Track");
-        Cube(track.transform,"Ballast",new Vector3(0,-.22f,45),new Vector3(4,.25f,180),ballast);
-        Cube(track.transform,"Left Rail",new Vector3(-.72f,-.04f,45),new Vector3(.12f,.18f,180),steel);
-        Cube(track.transform,"Right Rail",new Vector3(.72f,-.04f,45),new Vector3(.12f,.18f,180),steel);
-        for(int z=-35;z<130;z+=2) Cube(track.transform,"Sleeper",new Vector3(0,-.12f,z),new Vector3(2.4f,.16f,.28f),sleeper);
+        Cube(track.transform,"Ballast",new Vector3(0,-.22f,92),new Vector3(4,.25f,210),ballast);
+        Cube(track.transform,"Left Rail",new Vector3(-.72f,-.04f,92),new Vector3(.12f,.18f,210),steel);
+        Cube(track.transform,"Right Rail",new Vector3(.72f,-.04f,92),new Vector3(.12f,.18f,210),steel);
+        for(int z=-8;z<195;z+=2) Cube(track.transform,"Sleeper",new Vector3(0,-.12f,z),new Vector3(2.4f,.16f,.28f),sleeper);
 
         var trainRoot = new GameObject("WAP-7 Train");
         trainRoot.transform.position = new Vector3(0,0,0);
@@ -257,12 +257,12 @@ public static class RailstarSceneBuilder
             Cube(null,"Bridge Pier",new Vector3(side*5.7f,3.45f,96f),new Vector3(.85f,6.9f,.9f),bridgeMat);
 
         // Overhead electrification masts and contact wire
-        for(int z=-20;z<130;z+=28)
+        for(int z=-8;z<195;z+=28)
         {
             Cube(null,"OHE Mast",new Vector3(-3.2f,4.2f,z),new Vector3(.16f,8.4f,.16f),steel);
             Cube(null,"OHE Cantilever",new Vector3(-1.8f,7.9f,z),new Vector3(3f,.12f,.12f),steel);
         }
-        Cube(null,"Contact Wire",new Vector3(0,7.8f,50),new Vector3(.045f,.045f,160),steel);
+        Cube(null,"Contact Wire",new Vector3(0,7.8f,94),new Vector3(.045f,.045f,210),steel);
 
         for(int i=0;i<18;i++)
         {
@@ -285,6 +285,7 @@ public static class RailstarSceneBuilder
         var cabinHud=new GameObject("Cabin Instrument Overlay");
         var cabinDashboard=cabinHud.AddComponent<TrainCabinDashboard>(); cabinDashboard.train=controller;
         var graphics=new GameObject("Graphics Quality"); graphics.AddComponent<GraphicsQualityManager>();
+        var route=new GameObject("Real Mumbai New Delhi Route"); route.AddComponent<RealRouteBuilder>();
 
         PlayerSettings.defaultInterfaceOrientation=UIOrientation.LandscapeLeft;
         PlayerSettings.allowedAutorotateToLandscapeLeft=true;
