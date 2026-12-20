@@ -12,6 +12,9 @@ public class TrainController : MonoBehaviour
     public float brake;
 
     Transform[] wheelTransforms;
+    RailwaySignalController activeSignal;
+    public float serviceBrakeRate = 2.8f;
+    public float throttleRampRate = 1.8f;
 
     void Awake()
     {
@@ -20,6 +23,8 @@ public class TrainController : MonoBehaviour
         foreach (var item in all)
             if (item.name == "WAP-7 Wheelset") wheels.Add(item);
         wheelTransforms = wheels.ToArray();
+        activeSignal = FindFirstObjectByType<RailwaySignalController>();
+        if (activeSignal != null) activeSignal.train = this;
     }
 
     [Header("Locomotive systems")]
@@ -64,4 +69,5 @@ public class TrainController : MonoBehaviour
     public void ToggleHeadlight() { headlightOn = !headlightOn; }
     public void ToggleWipers() { wipersOn = !wipersOn; }
     public void ToggleDoors() { doorsOpen = !doorsOpen; }
+    public void ToggleSignal() { if (activeSignal != null) activeSignal.ToggleAspect(); }
 }
