@@ -6,15 +6,20 @@ public class TrainController : MonoBehaviour
     public float maxSpeedKmh = 130f;
     public float acceleration = 1.15f;
     public float brakeForce = 3.2f;
+    public float serviceBrakeRate = 2.8f;
     public float rollingResistance = 0.12f;
     public float speedKmh;
-    public float throttle;
-    public float brake;
+    [Range(0f, 1f)] public float throttle;
+    [Range(0f, 1f)] public float brake;
+
+    [Header("Locomotive systems")]
+    public bool hornActive;
+    public bool headlightOn = true;
+    public bool wipersOn;
+    public bool doorsOpen;
 
     Transform[] wheelTransforms;
     RailwaySignalController activeSignal;
-    public float serviceBrakeRate = 2.8f;
-    public float throttleRampRate = 1.8f;
 
     void Awake()
     {
@@ -27,25 +32,39 @@ public class TrainController : MonoBehaviour
         if (activeSignal != null) activeSignal.train = this;
     }
 
-    [Header("Locomotive systems")]
-    public bool hornActive;
-    public bool headlightOn = true;
-    public bool wipersOn;
-    public bool doorsOpen;
-
     void Update()
     {
+        // Keyboard inputs supplement the on-screen touch controls.
         float throttleInput = Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow) ? 1f : 0f;
         float brakeInput = Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow) ? 1f : 0f;
-        throttle = Mathf.Max(throttle, throttleInput);
-        brake = Mathf.Max(brake, brakeInput);
+        float commandedThrottle = Mathf.Max(throttle, throttleInput);
+        float commandedBrake = Mathf.Max(brake, brakeInput);
 
         float speedMs = speedKmh / 3.6f;
-        speedMs += (throttle * acceleration - brake * brakeForce - rollingResistance) * Time.deltaTime;
-        speedMs = Mathf.Clamp(speedMs, 0f, maxSpeedKmh / 3.6f);
+        float traction = commandedThrottle * acceleration;
+        float braking = commandedBrake * brakeForce;
+
+        // A red signal creates a calculated safe-speed envelope so the train
+        // brakes progressively and stops before its front reaches the signal.
+        if (activeSignal != null && activeSignal.MustStop())
+        {
+            float distanceToStopPoint = Mathf.Max(0f,
+                activeSignal.transform.position.z - transform.position.z - 9.5f);
+            float safeApproachSpeed = Mathf.Sqrt(2f * serviceBrakeRate * distanceToStopPoint);
+            if (speedMs > safeApproachSpeed)
+            {
+                traction = 0f;
+                braking = Mathf.Max(braking, serviceBrakeRate);
+            }
+        }
+
+        float resistance = speedMs > 0.01f ? rollingResistance : 0f;
+        float netAcceleration = traction - braking - resistance;
+        speedMs = Mathf.Max(0f, speedMs + netAcceleration * Time.deltaTime);
+        speedMs = Mathf.Min(speedMs, maxSpeedKmh / 3.6f);
         speedKmh = speedMs * 3.6f;
         transform.Translate(Vector3.forward * speedMs * Time.deltaTime, Space.World);
-        // Rotate the visible wheel meshes in sync with locomotive speed.
+
         float wheelDegrees = speedMs / 0.46f * Mathf.Rad2Deg * Time.deltaTime;
         foreach (var wheel in wheelTransforms)
             if (wheel != null) wheel.Rotate(Vector3.right, wheelDegrees, Space.World);
