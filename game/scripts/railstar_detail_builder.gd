@@ -57,7 +57,7 @@ func _cyl(parent: Node3D, radius: float, height: float, pos: Vector3, mat: Mater
 func _rod(parent: Node3D, a: Vector3, b: Vector3, radius: float, mat: Material) -> void:
 	var n := MeshInstance3D.new()
 	var mesh := CylinderMesh.new()
-	var length := a.distance_to(b)
+	var length: float = a.distance_to(b)
 	mesh.top_radius = radius
 	mesh.bottom_radius = radius
 	mesh.height = length
@@ -73,18 +73,18 @@ func _build_bogie_mechanics() -> void:
 	# Detailed Co-Co running gear: side frames, axle boxes, dampers and brake rigging.
 	for zc in [-2.55, 2.55]:
 		for side in [-1.0, 1.0]:
-			var x := side * 1.30
+			var x: float = side * 1.30
 			_box(self, Vector3(0.18, 0.34, 1.72), Vector3(x, 0.47, zc), dark_steel)
 			_box(self, Vector3(0.24, 0.46, 0.34), Vector3(side * 1.31, 0.66, zc - 0.55), steel)
 			_box(self, Vector3(0.24, 0.46, 0.34), Vector3(side * 1.31, 0.66, zc + 0.55), steel)
 			for dz in [-0.55, 0.0, 0.55]:
-				var wz := zc + dz
+				var wz: float = zc + dz
 				_cyl(self, 0.17, 0.28, Vector3(side * 1.34, 0.66, wz), steel, 32)
 				_cyl(self, 0.09, 0.30, Vector3(side * 1.36, 0.66, wz), dark_steel, 24)
 				# Axle bearing cap and retaining bolts.
 				_cyl(self, 0.20, 0.07, Vector3(side * 1.47, 0.66, wz), dark_steel, 32)
 				for angle in range(6):
-					var a := TAU * float(angle) / 6.0
+					var a: float = TAU * float(angle) / 6.0
 					var bolt := MeshInstance3D.new()
 					var bm := SphereMesh.new()
 					bm.radius = 0.025
@@ -110,7 +110,7 @@ func _build_side_equipment() -> void:
 		for bank_z in [-1.55, -0.25, 1.10]:
 			_box(self, Vector3(0.035, 0.72, 0.88), Vector3(side * 1.405, 2.05, bank_z), grille)
 			for row in range(8):
-				var y := 1.78 + float(row) * 0.075
+				var y: float = 1.78 + float(row) * 0.075
 				_box(self, Vector3(0.045, 0.025, 0.82), Vector3(side * 1.43, y, bank_z), steel)
 		_box(self, Vector3(0.045, 0.92, 0.76), Vector3(side * 1.42, 2.18, 2.62), blue)
 		_box(self, Vector3(0.06, 0.10, 0.82), Vector3(side * 1.46, 1.62, 2.62), safety_yellow)
@@ -139,7 +139,7 @@ func _build_roof_equipment() -> void:
 	for bank_z in [-1.1, 1.1]:
 		_box(self, Vector3(1.55, 0.22, 0.85), Vector3(0, 3.53, bank_z), dark_steel)
 		for i in range(9):
-			var x := -0.68 + float(i) * 0.17
+			var x: float = -0.68 + float(i) * 0.17
 			_box(self, Vector3(0.045, 0.24, 0.72), Vector3(x, 3.69, bank_z), steel)
 
 func _build_front_end() -> void:
@@ -163,7 +163,7 @@ func _build_front_end() -> void:
 func _build_coach_underframes() -> void:
 	# Coach bogie cross-members and underfloor equipment; each coach has two 2-axle bogies.
 	for coach_index in range(9):
-		var cz := 7.2 + float(coach_index) * 10.0
+		var cz: float = 7.2 + float(coach_index) * 10.0
 		for bogie_z in [cz - 3.05, cz + 3.05]:
 			_box(self, Vector3(2.35, 0.20, 1.48), Vector3(0, 0.34, bogie_z), dark_steel)
 			for side in [-1.0, 1.0]:
