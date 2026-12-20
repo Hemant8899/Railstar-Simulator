@@ -226,13 +226,17 @@ public static class RailstarSceneBuilder
         }
         // Two-aspect fixed signal model beside the approach.
         Cube(null,"Signal Mast",new Vector3(-3.0f,2.1f,24f),new Vector3(.12f,4.2f,.12f),dark);
-        Cube(null,"Signal Head",new Vector3(-3.0f,4.0f,24f),new Vector3(.62f,1.25f,.42f),dark);
+        var signalHead=Cube(null,"Signal Head",new Vector3(-3.0f,4.0f,24f),new Vector3(.62f,1.25f,.42f),dark);
         var redLamp=GameObject.CreatePrimitive(PrimitiveType.Sphere);
         redLamp.name="Signal Red Aspect"; redLamp.transform.position=new Vector3(-3.0f,4.32f,24.24f);
         redLamp.transform.localScale=Vector3.one*.28f; redLamp.GetComponent<Renderer>().sharedMaterial=signalRed;
         var greenLamp=GameObject.CreatePrimitive(PrimitiveType.Sphere);
         greenLamp.name="Signal Green Aspect"; greenLamp.transform.position=new Vector3(-3.0f,3.72f,24.24f);
         greenLamp.transform.localScale=Vector3.one*.28f; greenLamp.GetComponent<Renderer>().sharedMaterial=signalGreen;
+        var signalControl=signalHead.AddComponent<RailwaySignalController>();
+        signalControl.redAspect=redLamp.GetComponent<Renderer>();
+        signalControl.greenAspect=greenLamp.GetComponent<Renderer>();
+        signalControl.isGreen=true;
         Cube(null,"Signal Base",new Vector3(-3.0f,.12f,24f),new Vector3(.65f,.24f,.65f),steel);
         for(int lamp=0;lamp<5;lamp++)
         {
@@ -243,6 +247,14 @@ public static class RailstarSceneBuilder
             glow.name="Platform Lamp"; glow.transform.position=new Vector3(5.1f,4.18f,z);
             glow.transform.localScale=Vector3.one*.22f; glow.GetComponent<Renderer>().sharedMaterial=yellow;
         }
+
+        // Road overbridge crossing above the railway line.
+        var bridgeMat=Mat("Road Overbridge Concrete",new Color(.42f,.43f,.44f));
+        Cube(null,"Road Overbridge Deck",new Vector3(0,7.1f,96f),new Vector3(13f,.55f,4.5f),bridgeMat);
+        Cube(null,"Bridge Left Parapet",new Vector3(-6.2f,7.75f,96f),new Vector3(.35f,.8f,4.5f),bridgeMat);
+        Cube(null,"Bridge Right Parapet",new Vector3(6.2f,7.75f,96f),new Vector3(.35f,.8f,4.5f),bridgeMat);
+        for(int side=-1;side<=1;side+=2)
+            Cube(null,"Bridge Pier",new Vector3(side*5.7f,3.45f,96f),new Vector3(.85f,6.9f,.9f),bridgeMat);
 
         // Overhead electrification masts and contact wire
         for(int z=-20;z<130;z+=28)
