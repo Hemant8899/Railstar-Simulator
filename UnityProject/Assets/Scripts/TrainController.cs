@@ -11,6 +11,17 @@ public class TrainController : MonoBehaviour
     public float throttle;
     public float brake;
 
+    Transform[] wheelTransforms;
+
+    void Awake()
+    {
+        var all = GetComponentsInChildren<Transform>();
+        var wheels = new System.Collections.Generic.List<Transform>();
+        foreach (var item in all)
+            if (item.name == "WAP-7 Wheelset") wheels.Add(item);
+        wheelTransforms = wheels.ToArray();
+    }
+
     [Header("Locomotive systems")]
     public bool hornActive;
     public bool headlightOn = true;
@@ -29,6 +40,10 @@ public class TrainController : MonoBehaviour
         speedMs = Mathf.Clamp(speedMs, 0f, maxSpeedKmh / 3.6f);
         speedKmh = speedMs * 3.6f;
         transform.Translate(Vector3.forward * speedMs * Time.deltaTime, Space.World);
+        // Rotate the visible wheel meshes in sync with locomotive speed.
+        float wheelDegrees = speedMs / 0.46f * Mathf.Rad2Deg * Time.deltaTime;
+        foreach (var wheel in wheelTransforms)
+            if (wheel != null) wheel.Rotate(Vector3.right, wheelDegrees, Space.World);
 
         if (Input.GetKeyDown(KeyCode.C))
         {
