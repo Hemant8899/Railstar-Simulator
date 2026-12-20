@@ -100,6 +100,7 @@ public static class RailstarSceneBuilder
 
         var controller=trainRoot.AddComponent<TrainController>();
         var hud=new GameObject("Train HUD"); var hudScript=hud.AddComponent<TrainHUD>(); hudScript.train=controller;
+        var graphics=new GameObject("Graphics Quality"); graphics.AddComponent<GraphicsQualityManager>();
 
         PlayerSettings.defaultInterfaceOrientation=UIOrientation.LandscapeLeft;
         PlayerSettings.allowedAutorotateToLandscapeLeft=true;
