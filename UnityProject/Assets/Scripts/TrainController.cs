@@ -1,0 +1,44 @@
+using UnityEngine;
+
+public class TrainController : MonoBehaviour
+{
+    [Header("Driving")]
+    public float maxSpeedKmh = 130f;
+    public float acceleration = 1.15f;
+    public float brakeForce = 3.2f;
+    public float rollingResistance = 0.12f;
+    public float speedKmh;
+    public float throttle;
+    public float brake;
+
+    [Header("Audio placeholder")]
+    public bool hornActive;
+
+    void Update()
+    {
+        float throttleInput = Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow) ? 1f : 0f;
+        float brakeInput = Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow) ? 1f : 0f;
+        throttle = Mathf.Max(throttle, throttleInput);
+        brake = Mathf.Max(brake, brakeInput);
+
+        float speedMs = speedKmh / 3.6f;
+        speedMs += (throttle * acceleration - brake * brakeForce - rollingResistance) * Time.deltaTime;
+        speedMs = Mathf.Clamp(speedMs, 0f, maxSpeedKmh / 3.6f);
+        speedKmh = speedMs * 3.6f;
+        transform.Translate(Vector3.forward * speedMs * Time.deltaTime, Space.World);
+
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            CameraFollow cameraRig = FindFirstObjectByType<CameraFollow>();
+            if (cameraRig != null) cameraRig.ToggleView();
+        }
+
+        if (Input.GetKeyDown(KeyCode.H)) hornActive = true;
+        if (Input.GetKeyUp(KeyCode.H)) hornActive = false;
+    }
+
+    public void SetThrottle(float value) { throttle = Mathf.Clamp01(value); }
+    public void SetBrake(float value) { brake = Mathf.Clamp01(value); }
+    public void ReleaseControls() { throttle = 0f; brake = 0f; }
+    public void ToggleHorn() { hornActive = !hornActive; }
+}
