@@ -11,7 +11,6 @@ var throttle_held := false
 var brake_held := false
 var max_speed := 32.0
 var speed_label: Label
-var camera_button: Button
 var cabin_view := false
 
 const ACCELERATION := 5.5
@@ -86,7 +85,6 @@ func _build_world() -> void:
 	_box(self, Vector3(0.16, 0.18, 900), Vector3(-0.72, -0.12, 0), rail_mat)
 	_box(self, Vector3(0.16, 0.18, 900), Vector3(0.72, -0.12, 0), rail_mat)
 
-	# Simple overhead electric masts along the line.
 	var mast_mat := _material(Color(0.34, 0.36, 0.38), 0.45)
 	var wire_mat := _material(Color(0.12, 0.12, 0.13), 0.35)
 	for i in range(31):
@@ -123,7 +121,6 @@ func _build_train() -> void:
 			_cylinder(train, 0.62, 0.22, Vector3(side * 1.15, 0.68, z), black)
 			_cylinder(train, 0.22, 0.24, Vector3(side * 1.16, 0.68, z), steel)
 
-	# Two passenger coaches behind the locomotive.
 	for coach_index in range(2):
 		var coach := Node3D.new()
 		coach.position.z = 7.0 + float(coach_index) * 10.0
@@ -152,7 +149,6 @@ func _build_cameras() -> void:
 	cabin_camera.fov = 82
 	train.add_child(cabin_camera)
 	cabin_camera.position = Vector3(0, 2.55, -1.45)
-	cabin_camera.rotation.y = PI
 
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
