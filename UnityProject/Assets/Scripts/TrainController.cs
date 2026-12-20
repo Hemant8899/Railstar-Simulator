@@ -11,8 +11,11 @@ public class TrainController : MonoBehaviour
     public float throttle;
     public float brake;
 
-    [Header("Audio placeholder")]
+    [Header("Locomotive systems")]
     public bool hornActive;
+    public bool headlightOn = true;
+    public bool wipersOn;
+    public bool doorsOpen;
 
     void Update()
     {
@@ -32,13 +35,18 @@ public class TrainController : MonoBehaviour
             CameraFollow cameraRig = FindFirstObjectByType<CameraFollow>();
             if (cameraRig != null) cameraRig.ToggleView();
         }
-
         if (Input.GetKeyDown(KeyCode.H)) hornActive = true;
         if (Input.GetKeyUp(KeyCode.H)) hornActive = false;
+        if (Input.GetKeyDown(KeyCode.L)) ToggleHeadlight();
+        if (Input.GetKeyDown(KeyCode.J)) ToggleWipers();
+        if (Input.GetKeyDown(KeyCode.D)) ToggleDoors();
     }
 
     public void SetThrottle(float value) { throttle = Mathf.Clamp01(value); }
     public void SetBrake(float value) { brake = Mathf.Clamp01(value); }
     public void ReleaseControls() { throttle = 0f; brake = 0f; }
     public void ToggleHorn() { hornActive = !hornActive; }
+    public void ToggleHeadlight() { headlightOn = !headlightOn; }
+    public void ToggleWipers() { wipersOn = !wipersOn; }
+    public void ToggleDoors() { doorsOpen = !doorsOpen; }
 }
