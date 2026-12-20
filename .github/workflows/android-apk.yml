@@ -61,7 +61,7 @@ jobs:
           GODOT="$HOME/godot/Godot_v4.8-stable_linux.x86_64"
           "$GODOT" --headless --editor --path game --import
           mkdir -p game/build
-          "$GODOT" --headless --path game --export-debug Android game/build/RailstarSimulator-debug.apk
+          "$GODOT" --headless --path game --export-debug Android build/RailstarSimulator-debug.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
