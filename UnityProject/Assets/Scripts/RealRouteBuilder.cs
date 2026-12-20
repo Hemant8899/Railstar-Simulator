@@ -13,9 +13,10 @@ public class RouteStation
 
 public class RealRouteBuilder : MonoBehaviour
 {
-    // 1 Unity unit represents 7.7 km. The full 1,384 km route is
+    // 1 Unity unit represents 7.7 km. The full 1,385.6 km route is
     // compressed to approximately 180 Unity units for the playable scene.
-    public float unitsPerKm = 0.13f;\n    public float TotalDistanceKm => stations[stations.Length - 1].distanceKm;
+    public float unitsPerKm = 0.13f;
+    public float TotalDistanceKm => stations[stations.Length - 1].distanceKm;
     public RouteStation[] stations =
     {
         new RouteStation { code="MMCT", stationName="MUMBAI CENTRAL", distanceKm=0f, day=1, departure="17:00" },
