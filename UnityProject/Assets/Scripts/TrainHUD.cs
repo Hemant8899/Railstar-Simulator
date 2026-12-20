@@ -60,6 +60,7 @@ public class TrainHUD : MonoBehaviour
         SystemButton(new Rect(bx+164*s,by,bw,bh),"WIPER",train.wipersOn,()=>train.ToggleWipers());
         SystemButton(new Rect(bx+246*s,by,bw,bh),"DOORS",train.doorsOpen,()=>train.ToggleDoors());
         SystemButton(new Rect(bx+328*s,by,bw,bh),"CAMERA",false,()=>{ var c=FindFirstObjectByType<CameraFollow>(); if(c!=null)c.ToggleView(); });
+        SystemButton(new Rect(bx+410*s,by,bw,bh),"SIGNAL",false,()=>train.ToggleSignal());
         GUI.Label(new Rect(bx,by+bh+8*s,430*s,18*s),"Touch controls  •  Keyboard: W/↑ Power   S/↓ Brake   C Camera   H Horn",small);
     }
 
