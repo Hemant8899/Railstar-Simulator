@@ -85,6 +85,21 @@ public static class RailstarSceneBuilder
             Cube(trainRoot.transform,"Front Grab Handle",new Vector3(side*1.32f,1.05f,7.62f),new Vector3(.045f,.48f,.045f),steel);
         }
 
+        // Side cab glazing, access door, steps and roof-mounted air horns.
+        for(int side=-1;side<=1;side+=2)
+        {
+            Cube(trainRoot.transform,"Cab Side Window",new Vector3(side*1.54f,2.32f,5.55f),new Vector3(.07f,.72f,1.05f),glass);
+            Cube(trainRoot.transform,"Cab Door",new Vector3(side*1.54f,1.75f,4.25f),new Vector3(.07f,1.55f,1.05f),blue);
+            Cube(trainRoot.transform,"Cab Door Window",new Vector3(side*1.59f,2.18f,4.25f),new Vector3(.035f,.52f,.55f),glass);
+            Cube(trainRoot.transform,"Cab Door Handle",new Vector3(side*1.62f,1.72f,3.85f),new Vector3(.035f,.12f,.12f),steel);
+            for(int step=0;step<3;step++)
+                Cube(trainRoot.transform,"Cab Access Step",new Vector3(side*(1.48f+step*.12f),.38f-step*.12f,4.15f),new Vector3(.32f,.09f,.72f),steel);
+            Cube(trainRoot.transform,"Roof Air Horn",new Vector3(side*.48f,3.12f,5.9f),new Vector3(.18f,.18f,.72f),steel);
+            Cube(trainRoot.transform,"Side Red Stripe Detail",new Vector3(side*1.55f,1.15f,0f),new Vector3(.04f,.13f,14.5f),cream);
+        }
+        Cube(trainRoot.transform,"Roof Equipment Box",new Vector3(0,3.12f,2.6f),new Vector3(1.2f,.28f,2.0f),dark);
+        Cube(trainRoot.transform,"Roof Cable Duct",new Vector3(.9f,3.1f,-3.0f),new Vector3(.12f,.14f,6.0f),steel);
+
         // Original driver-cab interior: seat, instrument desk and front window framing.
         var cabDark = Mat("Cabin Charcoal", new Color(.045f,.055f,.065f));
         var display = Mat("Instrument Display", new Color(.015f,.12f,.16f), .15f);
