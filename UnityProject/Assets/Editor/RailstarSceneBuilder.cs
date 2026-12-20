@@ -265,7 +265,8 @@ public static class RailstarSceneBuilder
         var cabinHud=new GameObject("Cabin Instrument Overlay");
         var cabinDashboard=cabinHud.AddComponent<TrainCabinDashboard>(); cabinDashboard.train=controller;
         var graphics=new GameObject("Graphics Quality"); graphics.AddComponent<GraphicsQualityManager>();
-        var route=new GameObject("Real Mumbai New Delhi Route"); route.AddComponent<RealRouteBuilder>();\n        var scenery=new GameObject("Route Rural Scenery"); scenery.AddComponent<RouteSceneryBuilder>();
+        var route=new GameObject("Real Mumbai New Delhi Route"); route.AddComponent<RealRouteBuilder>();
+        var scenery=new GameObject("Route Rural Scenery"); scenery.AddComponent<RouteSceneryBuilder>();
 
         PlayerSettings.defaultInterfaceOrientation=UIOrientation.LandscapeLeft;
         PlayerSettings.allowedAutorotateToLandscapeLeft=true;
