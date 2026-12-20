@@ -33,6 +33,13 @@ jobs:
           yes | sdkmanager --licenses
           sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
+      - name: Install SVG converter
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          mkdir -p game/assets
+          rsvg-convert -w 512 -h 512 game/assets/railstar_icon.svg -o game/assets/railstar_icon.png
+
       - name: Download Godot 4.8 and Android export templates
         run: |
           mkdir -p "$HOME/godot" "$HOME/.local/share/godot/export_templates/4.8.stable"
