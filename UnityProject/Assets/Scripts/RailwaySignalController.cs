@@ -26,7 +26,7 @@ public class RailwaySignalController : MonoBehaviour
     {
         if (isGreen || train == null) return false;
         float remaining = transform.position.z - train.transform.position.z;
-        return remaining > 0f && remaining <= stopDistance;
+        return remaining > 0f;
     }
 
     void RefreshAspects()
