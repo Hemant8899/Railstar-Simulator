@@ -277,7 +277,7 @@ func _build_cabin_details() -> void:
 		_cylinder(train, 0.13, 0.08, Vector3(x, 1.82, -2.60), instrument, 24)
 		_sphere(train, 0.035, Vector3(x, 1.88, -2.60), green_lamp if x < 0.0 else red_lamp)
 	# Power/brake handles and a driver's seat.
-	_box(train, Vector3(0.12, 0.42, 0.12), Vector3(-0.82, 1.76, -2.22), steel if false else dark)
+	_box(train, Vector3(0.12, 0.42, 0.12), Vector3(-0.82, 1.76, -2.22), dark)
 	_box(train, Vector3(0.42, 0.12, 0.42), Vector3(-0.82, 1.99, -2.22), rubber)
 	_box(train, Vector3(0.65, 0.14, 0.62), Vector3(0.0, 1.02, 0.25), dark)
 	_box(train, Vector3(0.65, 0.85, 0.16), Vector3(0.0, 1.45, 0.53), dark)
