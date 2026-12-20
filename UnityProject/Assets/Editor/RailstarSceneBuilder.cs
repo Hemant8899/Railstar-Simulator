@@ -204,26 +204,6 @@ public static class RailstarSceneBuilder
                 Cube(trainRoot.transform,"Coach Window",new Vector3(1.47f,2.05f,z-5.1f+w*2.0f),new Vector3(.05f,.75f,1.05f),glass);
         }
 
-        // Small Indian Railways-style station environment beside the demo line.
-        Cube(null,"Station Platform",new Vector3(4.25f,.05f,55f),new Vector3(3.8f,.38f,48f),platformMat);
-        Cube(null,"Platform Yellow Safety Line",new Vector3(2.55f,.26f,55f),new Vector3(.12f,.035f,47f),platformEdge);
-        Cube(null,"Platform Edge Face",new Vector3(2.35f,-.12f,55f),new Vector3(.16f,.42f,48f),dark);
-        Cube(null,"Station Building",new Vector3(8.0f,1.65f,58f),new Vector3(5.2f,3.3f,17f),stationPaint);
-        Cube(null,"Station Roof",new Vector3(8.0f,3.38f,58f),new Vector3(5.8f,.28f,18f),coachBlue);
-        for(int door=0;door<3;door++)
-        {
-            float z=52f+door*5.5f;
-            Cube(null,"Station Door",new Vector3(5.35f,1.1f,z),new Vector3(.08f,2.0f,1.25f),dark);
-            Cube(null,"Station Window",new Vector3(5.34f,2.0f,z+1.6f),new Vector3(.08f,.8f,1.2f),glass);
-        }
-        Cube(null,"Station Name Board",new Vector3(5.22f,3.0f,58f),new Vector3(.12f,.62f,7.5f),coachBlue);
-        Cube(null,"Station Sign Panel",new Vector3(5.12f,3.0f,58f),new Vector3(.08f,.42f,6.8f),white);
-        for(int bench=0;bench<3;bench++)
-        {
-            float z=43f+bench*12f;
-            Cube(null,"Platform Bench Seat",new Vector3(4.2f,.72f,z),new Vector3(1.15f,.12f,.38f),dark);
-            Cube(null,"Platform Bench Back",new Vector3(4.2f,1.05f,z-.16f),new Vector3(1.15f,.55f,.1f),steel);
-        }
         // Two-aspect fixed signal model beside the approach.
         Cube(null,"Signal Mast",new Vector3(-3.0f,2.1f,24f),new Vector3(.12f,4.2f,.12f),dark);
         var signalHead=Cube(null,"Signal Head",new Vector3(-3.0f,4.0f,24f),new Vector3(.62f,1.25f,.42f),dark);
