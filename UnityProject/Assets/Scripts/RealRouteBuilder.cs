@@ -15,17 +15,17 @@ public class RealRouteBuilder : MonoBehaviour
 {
     // 1 Unity unit represents 7.7 km. The full 1,384 km route is
     // compressed to approximately 180 Unity units for the playable scene.
-    public float unitsPerKm = 0.13f;
+    public float unitsPerKm = 0.13f;\n    public float TotalDistanceKm => stations[stations.Length - 1].distanceKm;
     public RouteStation[] stations =
     {
         new RouteStation { code="MMCT", stationName="MUMBAI CENTRAL", distanceKm=0f, day=1, departure="17:00" },
-        new RouteStation { code="BVI", stationName="BORIVALI", distanceKm=30f, day=1, arrival="17:20", departure="17:22" },
+        new RouteStation { code="BVI", stationName="BORIVALI", distanceKm=29.5f, day=1, arrival="17:20", departure="17:22" },
         new RouteStation { code="ST", stationName="SURAT", distanceKm=263f, day=1, arrival="19:43", departure="19:48" },
-        new RouteStation { code="BRC", stationName="VADODARA JN", distanceKm=392f, day=1, arrival="21:06", departure="21:16" },
-        new RouteStation { code="RTM", stationName="RATLAM JN", distanceKm=653f, day=2, arrival="00:25", departure="00:28" },
-        new RouteStation { code="NAD", stationName="NAGDA JN", distanceKm=695f, day=2, arrival="01:08", departure="01:10" },
-        new RouteStation { code="KOTA", stationName="KOTA JN", distanceKm=920f, day=2, arrival="03:15", departure="03:20" },
-        new RouteStation { code="NDLS", stationName="NEW DELHI", distanceKm=1384f, day=2, arrival="08:32" }
+        new RouteStation { code="BRC", stationName="VADODARA JN", distanceKm=392.8f, day=1, arrival="21:06", departure="21:16" },
+        new RouteStation { code="RTM", stationName="RATLAM JN", distanceKm=653.6f, day=2, arrival="00:25", departure="00:28" },
+        new RouteStation { code="NAD", stationName="NAGDA JN", distanceKm=694.7f, day=2, arrival="01:08", departure="01:10" },
+        new RouteStation { code="KOTA", stationName="KOTA JN", distanceKm=920.1f, day=2, arrival="03:15", departure="03:20" },
+        new RouteStation { code="NDLS", stationName="NEW DELHI", distanceKm=1385.6f, day=2, arrival="08:32" }
     };
 
     void Start()
