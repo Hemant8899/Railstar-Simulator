@@ -12,6 +12,9 @@ var brake_held := false
 var max_speed := 32.0
 var speed_label: Label
 var cabin_view := false
+var demo_mode := false
+var demo_elapsed := 0.0
+var demo_camera_switched := false
 
 const ACCELERATION := 5.5
 const BRAKING := 13.0
@@ -22,8 +25,19 @@ func _ready() -> void:
 	_build_train()
 	_build_cameras()
 	_build_hud()
+	demo_mode = OS.get_cmdline_user_args().has("--demo")
 
 func _process(delta: float) -> void:
+	if demo_mode:
+		demo_elapsed += delta
+		throttle_held = demo_elapsed > 1.0 and demo_elapsed < 8.0
+		brake_held = demo_elapsed >= 8.0 and demo_elapsed < 9.5
+		if demo_elapsed > 5.0 and not demo_camera_switched:
+			_toggle_camera()
+			demo_camera_switched = true
+		elif demo_elapsed > 8.0 and demo_camera_switched:
+			_toggle_camera()
+			demo_camera_switched = false
 	if throttle_held:
 		speed = minf(speed + ACCELERATION * delta, max_speed)
 	elif brake_held:
