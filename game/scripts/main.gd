@@ -24,13 +24,15 @@ const COACH_LENGTH := 10.0
 func _ready() -> void:
 	_build_world()
 	_build_train()
+	# Activate a camera before optional detail generation so a detail-script
+	# runtime error cannot leave Android showing only the clear-colour screen.
+	_build_cameras()
+	_build_hud()
 	var detail_builder = preload("res://scripts/railstar_detail_builder.gd").new()
 	detail_builder.name = "WAP7_Mechanical_Detail_Pass"
 	train.add_child(detail_builder)
 	_build_realism()
 	_build_cabin_details()
-	_build_cameras()
-	_build_hud()
 
 func _process(delta: float) -> void:
 	if throttle_held:
