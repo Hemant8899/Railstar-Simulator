@@ -1,4 +1,4 @@
-name: Build Railstar Android APK and Demo Video
+name: Build Railstar Android APK
 
 on:
   workflow_dispatch:
@@ -25,18 +25,11 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          packages: "platform-tools"
 
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
-      - name: Install video rendering tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y xvfb ffmpeg
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Download Godot 4.8 and Android export templates
         run: |
@@ -68,18 +61,10 @@ jobs:
           mkdir -p game/build
           "$GODOT" --headless --path game --export-debug Android game/build/RailstarSimulator-debug.apk
 
-      - name: Render gameplay demo video
-        run: |
-          GODOT="$HOME/godot/Godot_v4.8-stable_linux.x86_64"
-          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path game --write-movie "$RUNNER_TEMP/RailstarSimulator-Demo.avi" --fixed-fps 30 --quit-after 390 -- --demo
-          ffmpeg -y -i "$RUNNER_TEMP/RailstarSimulator-Demo.avi" -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -movflags +faststart game/build/RailstarSimulator-Demo.mp4
-
-      - name: Upload APK and demo video
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: RailstarSimulator-APK-and-Gameplay-Demo
-          path: |
-            game/build/RailstarSimulator-debug.apk
-            game/build/RailstarSimulator-Demo.mp4
+          name: RailstarSimulator-Android-APK
+          path: game/build/RailstarSimulator-debug.apk
           if-no-files-found: error
           retention-days: 14
