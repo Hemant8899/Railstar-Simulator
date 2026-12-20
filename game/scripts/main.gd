@@ -22,12 +22,13 @@ const ROLLING_DRAG := 0.10
 const COACH_LENGTH := 10.0
 
 func _ready() -> void:
+	# Start with a valid camera and visible boot HUD. If later scene generation
+	# fails on a mobile device, the app should not remain a plain blue screen.
+	_build_boot_camera()
+	_build_hud()
 	_build_world()
 	_build_train()
-	# Activate a camera before optional detail generation so a detail-script
-	# runtime error cannot leave Android showing only the clear-colour screen.
 	_build_cameras()
-	_build_hud()
 	var detail_builder = preload("res://scripts/railstar_detail_builder.gd").new()
 	detail_builder.name = "WAP7_Mechanical_Detail_Pass"
 	train.add_child(detail_builder)
@@ -47,7 +48,7 @@ func _process(delta: float) -> void:
 		speed_label.text = "%03d km/h" % int(speed * 3.6)
 	if info_label:
 		info_label.text = "WAP-7  •  NOTCH %d  •  BRAKE %d" % [throttle_notch, brake_level]
-	if outside_camera and not cabin_view:
+	if outside_camera and train and not cabin_view:
 		outside_camera.global_position = train.global_position + Vector3(0, 7.0, 17.0)
 		outside_camera.look_at(train.global_position + Vector3(0, 1.6, -7), Vector3.UP)
 
@@ -309,12 +310,26 @@ func _build_cabin_details() -> void:
 	_sphere(train, 0.10, Vector3(-0.78, 1.1, 3.96), red_lamp)
 	_sphere(train, 0.10, Vector3(0.78, 1.1, 3.96), red_lamp)
 
-func _build_cameras() -> void:
+func _build_boot_camera() -> void:
 	outside_camera = Camera3D.new()
-	outside_camera.name = "OutsideCamera"
+	outside_camera.name = "BootCamera"
 	outside_camera.current = true
 	outside_camera.fov = 68
 	add_child(outside_camera)
+	outside_camera.position = Vector3(0, 7, 17)
+	outside_camera.look_at(Vector3(0, 1.6, -7), Vector3.UP)
+
+func _build_cameras() -> void:
+	if outside_camera:
+		outside_camera.name = "OutsideCamera"
+		outside_camera.current = true
+		outside_camera.fov = 68
+	else:
+		outside_camera = Camera3D.new()
+		outside_camera.name = "OutsideCamera"
+		outside_camera.current = true
+		outside_camera.fov = 68
+		add_child(outside_camera)
 	outside_camera.global_position = Vector3(0, 7, 17)
 	outside_camera.look_at(Vector3(0, 1.6, -7), Vector3.UP)
 	cabin_camera = Camera3D.new()
