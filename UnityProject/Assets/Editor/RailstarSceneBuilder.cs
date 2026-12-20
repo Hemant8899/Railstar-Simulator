@@ -47,6 +47,24 @@ public static class RailstarSceneBuilder
         Cube(trainRoot.transform,"Front Pilot",new Vector3(0,.42f,7.45f),new Vector3(2.8f,.5f,.7f),dark);
         Cube(trainRoot.transform,"Cab Window",new Vector3(0,2.3f,7.54f),new Vector3(1.75f,.85f,.08f),glass);
         Cube(trainRoot.transform,"Headlight",new Vector3(0,2.65f,7.6f),new Vector3(.36f,.25f,.1f),yellow);
+
+        // Original driver-cab interior: seat, instrument desk and front window framing.
+        var cabDark = Mat("Cabin Charcoal", new Color(.045f,.055f,.065f));
+        var display = Mat("Instrument Display", new Color(.015f,.12f,.16f), .15f);
+        var seatMat = Mat("Driver Seat Fabric", new Color(.12f,.16f,.19f));
+        Cube(trainRoot.transform,"Cabin Floor",new Vector3(0,.42f,5.7f),new Vector3(2.75f,.12f,3.2f),dark);
+        Cube(trainRoot.transform,"Driver Console Desk",new Vector3(0,1.12f,6.55f),new Vector3(2.5f,.22f,1.15f),cabDark);
+        Cube(trainRoot.transform,"Main Instrument Screen",new Vector3(0,1.42f,7.02f),new Vector3(1.05f,.48f,.09f),display);
+        Cube(trainRoot.transform,"Left Instrument Screen",new Vector3(-.82f,1.38f,6.98f),new Vector3(.48f,.34f,.08f),display);
+        Cube(trainRoot.transform,"Right Instrument Screen",new Vector3(.82f,1.38f,6.98f),new Vector3(.48f,.34f,.08f),display);
+        Cube(trainRoot.transform,"Driver Seat Base",new Vector3(-.48f,.72f,4.55f),new Vector3(.72f,.18f,.72f),dark);
+        Cube(trainRoot.transform,"Driver Seat Cushion",new Vector3(-.48f,1.0f,4.55f),new Vector3(.72f,.18f,.72f),seatMat);
+        Cube(trainRoot.transform,"Driver Seat Back",new Vector3(-.48f,1.48f,4.22f),new Vector3(.72f,.9f,.18f),seatMat);
+        Cube(trainRoot.transform,"Cab Side Console",new Vector3(1.13f,1.0f,5.95f),new Vector3(.32f,.72f,1.15f),cabDark);
+        Cube(trainRoot.transform,"Front Windscreen Lower Frame",new Vector3(0,1.78f,7.38f),new Vector3(2.7f,.12f,.12f),dark);
+        Cube(trainRoot.transform,"Front Windscreen Upper Frame",new Vector3(0,2.83f,7.38f),new Vector3(2.7f,.12f,.12f),dark);
+        Cube(trainRoot.transform,"Left Windscreen Pillar",new Vector3(-1.32f,2.3f,7.38f),new Vector3(.12f,1.0f,.12f),dark);
+        Cube(trainRoot.transform,"Right Windscreen Pillar",new Vector3(1.32f,2.3f,7.38f),new Vector3(.12f,1.0f,.12f),dark);
         Cube(trainRoot.transform,"Pantograph Base",new Vector3(0,3.12f,-1f),new Vector3(1.5f,.12f,2f),dark);
         Cube(trainRoot.transform,"Pantograph Arm",new Vector3(0,3.55f,-1f),new Vector3(.12f,.8f,1.7f),steel);
 
@@ -100,6 +118,8 @@ public static class RailstarSceneBuilder
 
         var controller=trainRoot.AddComponent<TrainController>();
         var hud=new GameObject("Train HUD"); var hudScript=hud.AddComponent<TrainHUD>(); hudScript.train=controller;
+        var cabinHud=new GameObject("Cabin Instrument Overlay");
+        var cabinDashboard=cabinHud.AddComponent<TrainCabinDashboard>(); cabinDashboard.train=controller;
         var graphics=new GameObject("Graphics Quality"); graphics.AddComponent<GraphicsQualityManager>();
 
         PlayerSettings.defaultInterfaceOrientation=UIOrientation.LandscapeLeft;
