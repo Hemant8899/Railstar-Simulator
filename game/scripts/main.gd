@@ -117,9 +117,11 @@ func _build_world() -> void:
 	_box(self, Vector3(5.2, 0.22, 1200), Vector3(0, -0.39, 0), ballast)
 	var sleeper_mat := _material(Color(0.22, 0.20, 0.17))
 	var rail_mat := _material(Color(0.54, 0.57, 0.59), 0.82, 0.28)
+	var sleeper_positions: Array[Vector3] = []
 	for i in range(241):
 		var z: float = 590.0 - float(i) * 5.0
-		_box(self, Vector3(3.2, 0.18, 0.34), Vector3(0, -0.20, z), sleeper_mat)
+		sleeper_positions.append(Vector3(0, -0.20, z))
+	_add_box_multimesh(self, Vector3(3.2, 0.18, 0.34), sleeper_positions, sleeper_mat)
 	_box(self, Vector3(0.15, 0.18, 1200), Vector3(-0.72, -0.10, 0), rail_mat)
 	_box(self, Vector3(0.15, 0.18, 1200), Vector3(0.72, -0.10, 0), rail_mat)
 
@@ -156,6 +158,22 @@ func _build_world() -> void:
 	_box(self, Vector3(0.85, 2.1, 0.5), Vector3(-5.0, 4.5, -105), _material(Color(0.08, 0.09, 0.10)))
 	_sphere(self, 0.20, Vector3(-5.0, 5.1, -104.7), _material(Color(0.75, 0.04, 0.02), 0.1, 0.2))
 	_sphere(self, 0.20, Vector3(-5.0, 4.45, -104.7), _material(Color(0.05, 0.55, 0.12), 0.1, 0.2))
+
+func _add_box_multimesh(parent: Node3D, box_size: Vector3, positions: Array[Vector3], mat: Material) -> void:
+	if positions.is_empty():
+		return
+	var mesh := BoxMesh.new()
+	mesh.size = box_size
+	var instances := MultiMesh.new()
+	instances.transform_format = MultiMesh.TRANSFORM_3D
+	instances.mesh = mesh
+	instances.instance_count = positions.size()
+	for i in range(positions.size()):
+		instances.set_instance_transform(i, Transform3D(Basis.IDENTITY, positions[i]))
+	var node := MultiMeshInstance3D.new()
+	node.multimesh = instances
+	node.material_override = mat
+	parent.add_child(node)
 
 func _sphere_node(mat: Material) -> MeshInstance3D:
 	var node := MeshInstance3D.new()
