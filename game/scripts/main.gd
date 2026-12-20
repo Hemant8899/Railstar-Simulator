@@ -24,6 +24,9 @@ const COACH_LENGTH := 10.0
 func _ready() -> void:
 	_build_world()
 	_build_train()
+	var detail_builder = preload("res://scripts/railstar_detail_builder.gd").new()
+	detail_builder.name = "WAP7_Mechanical_Detail_Pass"
+	train.add_child(detail_builder)
 	_build_realism()
 	_build_cabin_details()
 	_build_cameras()
