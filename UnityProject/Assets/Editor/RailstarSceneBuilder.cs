@@ -23,8 +23,8 @@ public static class RailstarSceneBuilder
     static void Build()
     {
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-        var blue = Mat("Locomotive Blue", new Color(.035f,.16f,.42f));
-        var cream = Mat("Railway Cream", new Color(.91f,.83f,.63f));
+        var blue = Mat("Locomotive White Grey", new Color(.84f,.84f,.80f));
+        var cream = Mat("WAP-7 Red Orange Waist Stripe", new Color(.82f,.12f,.055f));
         var dark = Mat("Underframe Graphite", new Color(.07f,.08f,.09f));
         var steel = Mat("Rail Steel", new Color(.38f,.41f,.43f), .75f);
         var ballast = Mat("Track Ballast", new Color(.28f,.27f,.25f));
